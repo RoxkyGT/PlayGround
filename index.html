@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#0a0e12">
+  <title>VECTOR / Indoor Range</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+  </script>
+</head>
+<body>
+  <main id="game" aria-label="Vector indoor shooting range">
+    <canvas id="view"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">V</span><div><b>VECTOR</b><small>TACTICAL TRAINING SYSTEM</small></div></div>
+      <div class="range-label"><span class="live-dot"></span> RANGE 04 <i>/</i> LIVE FIRE</div>
+      <div class="top-right"><span class="fov-chip">FOV <b id="fov-readout">120°</b></span><span class="sound-icon">◖))</span></div>
+    </header>
+    <section class="hud">
+      <div class="stats">
+        <div class="stat"><small>CONFIRMED</small><strong id="score">000</strong></div>
+        <div class="stat"><small>ACCURACY</small><strong><span id="accuracy">—</span><em>%</em></strong></div>
+        <div class="stat"><small>ELAPSED</small><strong id="elapsed">00:00</strong></div>
+      </div>
+      <div class="ammo-block"><div class="ammo-label"><span>5.56 × 45</span><span id="ammo-state">READY</span></div><div class="ammo-count"><strong id="ammo">30</strong><span>/ 180</span></div><div class="ammo-meter"><i id="ammo-meter"></i></div></div>
+    </section>
+    <div class="crosshair" aria-hidden="true"><i></i><i></i><b></b></div>
+    <div class="hit-marker" id="hit-marker">×</div>
+    <div class="toast" id="toast">TARGET DOWN <span>+100</span></div>
+    <div class="bottom-hud"><span><b>POS</b> <i id="position">CENTER BAY</i></span><span class="stance"><b>STANCE</b> <i id="stance">STANDING</i></span><span class="lean-readout" id="lean-readout"></span></div>
+    <aside class="controls-hint"><span>WASD <i>MOVE</i></span><span>Q / E <i>LEAN</i></span><span>C <i>CROUCH</i></span><span>RMB <i>ADS</i></span></aside>
+    <div class="overlay" id="overlay">
+      <div class="panel">
+        <div class="panel-kicker"><span class="live-dot"></span> SIMULATION READY <span class="panel-line"></span> SECTOR 04</div>
+        <h1>Own the<br><span>angle.</span></h1>
+        <p>Step into a modular live-fire bay. Move between cover, lean into your sightlines, and clear the pop-up targets.</p>
+        <button id="start-button"><span>ENTER RANGE</span><b>↗</b></button>
+        <div class="panel-footer"><span>WASD MOVE</span><span>MOUSE AIM</span><span>CLICK FIRE</span><span>R RELOAD</span></div>
+      </div>
+      <div class="overlay-note"><b>TRAINING SIMULATION</b><span>NO LIVE PROJECTILES · SCORE YOUR RUN</span></div>
+    </div>
+    <div class="pause-tag" id="pause-tag"><span>SIMULATION PAUSED</span><small>Click to resume</small></div>
+    <div class="loading" id="loading"><span class="loader"></span> INITIALIZING RANGE</div>
+  </main>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
